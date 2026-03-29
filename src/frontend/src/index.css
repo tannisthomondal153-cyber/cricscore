@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Dark theme only — CricScore */
+    --background: 0.118 0.015 255;
+    --foreground: 0.985 0.002 247;
+    --card: 0.19 0.018 255;
+    --card-foreground: 0.985 0.002 247;
+    --popover: 0.22 0.018 255;
+    --popover-foreground: 0.985 0.002 247;
+    --primary: 0.723 0.191 142;
+    --primary-foreground: 0.118 0.015 255;
+    --secondary: 0.247 0.02 255;
+    --secondary-foreground: 0.985 0.002 247;
+    --muted: 0.247 0.018 255;
+    --muted-foreground: 0.663 0.012 255;
+    --accent: 0.28 0.022 255;
+    --accent-foreground: 0.985 0.002 247;
+    --destructive: 0.627 0.257 29;
+    --destructive-foreground: 0.985 0.002 247;
+    --warning: 0.769 0.188 70;
+    --warning-foreground: 0.118 0.015 255;
+    --border: 1 0 0 / 8%;
+    --input: 1 0 0 / 10%;
+    --ring: 0.723 0.191 142;
+    --chart-1: 0.723 0.191 142;
+    --chart-2: 0.627 0.257 29;
+    --chart-3: 0.769 0.188 70;
+    --chart-4: 0.6 0.118 184;
+    --chart-5: 0.663 0.012 255;
+    --sidebar: 0.16 0.018 255;
+    --sidebar-foreground: 0.985 0.002 247;
+    --sidebar-primary: 0.723 0.191 142;
+    --sidebar-primary-foreground: 0.118 0.015 255;
+    --sidebar-accent: 0.247 0.02 255;
+    --sidebar-accent-foreground: 0.985 0.002 247;
+    --sidebar-border: 1 0 0 / 8%;
+    --sidebar-ring: 0.723 0.191 142;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", "General Sans", system-ui, sans-serif;
+    background: radial-gradient(
+      ellipse at top,
+      oklch(0.16 0.018 255) 0%,
+      oklch(0.118 0.015 255) 60%
+    );
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui,
+      sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: rgba(31, 41, 55, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-card-dark {
+    background: rgba(17, 24, 39, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .score-text {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+}
